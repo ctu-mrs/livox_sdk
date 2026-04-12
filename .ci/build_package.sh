@@ -31,7 +31,7 @@ echo "$0: building the package into '$ARTIFACTS_FOLDER'"
 mkdir -p $ARTIFACTS_FOLDER
 
 mkdir build && cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 make -j$(nproc)
 make DESTDIR=../package install
 
